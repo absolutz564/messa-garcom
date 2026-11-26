@@ -93,6 +93,7 @@ Chaves em `packages/contracts/src/i18n/pt-BR.ts`. Textos aqui são a fonte; muda
 | `billing.pix.copy` | Copiar código Pix |
 | `billing.pix.copied` | Copiado |
 | `billing.pix.expired` | Este Pix expirou. Gere um novo. |
+| `billing.pix.payee` | No app do banco, em "Pagando para", confira o pagamento para "{name}", responsável pelo Messa. |
 | `billing.pix.disclaimer` | Não guardamos cartão nem cobramos sozinhos no próximo ciclo. Renovar é sempre uma ação sua — pague o Pix a cada vencimento. |
 | `billing.choosePlan` | Escolher plano |
 | `staff.offline.title` | Sem conexão com o Messa |

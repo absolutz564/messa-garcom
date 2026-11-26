@@ -147,6 +147,13 @@ export const ptBR = {
       copy: 'Copiar código Pix',
       copied: 'Copiado',
       expired: 'Este Pix expirou. Gere um novo.',
+      /**
+       * O banco mostra o titular da conta recebedora, não o nome do produto —
+       * regra do arranjo de pagamento, nada na API muda isso. Sem este aviso o
+       * cliente vê um nome de pessoa desconhecido na hora de confirmar e
+       * desiste achando golpe. `{name}` vem de `LEGAL_ENTITY.responsibleName`.
+       */
+      payee: 'No app do banco, em "Pagando para", confira o pagamento para "{name}", responsável pelo Messa.',
       disclaimer: 'Não guardamos cartão nem cobramos sozinhos no próximo ciclo. Renovar é sempre uma ação sua — pague o Pix a cada vencimento.',
     },
     choosePlan: 'Escolher plano',

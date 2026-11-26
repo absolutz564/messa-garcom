@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ptBR, type BillingPlanKey, type BillingStatus, type PixCharge } from '@messa/contracts';
+import { LEGAL_ENTITY, ptBR, type BillingPlanKey, type BillingStatus, type PixCharge } from '@messa/contracts';
 import { api } from '@/lib/api';
 import { errorMessage, useApi } from '@/lib/use-api';
 import { money } from '@/lib/format';
@@ -139,6 +139,15 @@ export default function AssinaturaPage() {
               <Button variant="secondary" className="w-full" onClick={copyCode}>
                 {copied ? ptBR.billing.pix.copied : ptBR.billing.pix.copy}
               </Button>
+              {/*
+                Nota informativa, não alerta: o recebedor estar no nome de uma
+                pessoa é o normal de um MEI, não um problema. Cinza neutro para
+                tranquilizar; vermelho ou âmbar fariam o contrário justamente no
+                momento em que o cliente está decidindo se confia.
+              */}
+              <p className="rounded-lg bg-neutral-100 px-3 py-2 text-xs leading-relaxed text-neutral-600">
+                {ptBR.billing.pix.payee.replace('{name}', LEGAL_ENTITY.responsibleName)}
+              </p>
               <p className="text-center text-xs text-neutral-500">{ptBR.billing.pix.waiting}</p>
             </div>
           ) : (

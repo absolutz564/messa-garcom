@@ -4,14 +4,8 @@ import { schema, type DbHandle } from '@messa/db';
 import { evaluateTenantBilling } from '@messa/domain';
 import type { AffiliateBlock, AffiliateReferral } from '@messa/contracts';
 import { DB } from '../db/db.module';
-import { AcquisitionService, MARCO, SUBJECT } from '../acquisition/acquisition.service';
+import { AcquisitionService, MARCO, MEDIUM_AFILIADO, SUBJECT } from '../acquisition/acquisition.service';
 
-/**
- * `utm_medium` que só os links gerados em /platform/aquisicao para o canal
- * "Indicação" carregam. É o que separa afiliado de indicação orgânica: quem
- * chegou por um link em blog tem `medium` nulo e não aparece aqui.
- */
-const MEDIUM_AFILIADO = 'referral';
 
 /**
  * O que o afiliado vê dos cadastros que indicou (BR-24).

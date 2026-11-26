@@ -19,6 +19,13 @@ const ConfigSchema = z.object({
   /** BR-20 — sem token, a cobrança automática fica indisponível (o admin vê aviso, nada quebra). */
   MERCADO_PAGO_ACCESS_TOKEN: z.string().optional(),
   /**
+   * BR-21 — para quem avisar a cada cadastro novo. Vários separados por vírgula.
+   * **Sem a variável, nenhum aviso é enviado** — e o endereço nunca entra no
+   * repositório: é dado pessoal de quem opera a plataforma, não configuração de
+   * produto.
+   */
+  SIGNUP_NOTIFY_EMAIL: z.string().optional(),
+  /**
    * BR-24 — hash argon2 da senha única da área de afiliados. **Sem esta variável a
    * área não existe**: as rotas respondem 404, e não "senha incorreta" — quem não
    * deve conhecê-la não recebe confirmação de que ela está ali.

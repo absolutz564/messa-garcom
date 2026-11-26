@@ -12,6 +12,17 @@ import { DB } from '../db/db.module';
 /** O sujeito atribuído no Messa é o restaurante, não a pessoa. */
 export const SUBJECT = 'tenant';
 
+/**
+ * `utm_medium` que só os links gerados em /platform/aquisicao para o canal
+ * "Indicação" carregam (BR-24). É o que separa afiliado de indicação orgânica:
+ * quem chegou por um link em blog tem `medium` nulo.
+ *
+ * Mora aqui, e não no serviço de afiliados, porque dois lugares precisam
+ * concordar sobre o que é um afiliado — o painel deles e o aviso de cadastro
+ * novo. Duplicar a string deixaria um dos dois para trás numa mudança.
+ */
+export const MEDIUM_AFILIADO = 'referral';
+
 /** Marcos do funil (BR-23). Nomes fixos: o relatório os usa para contar ativados e pagantes. */
 export const MARCO = { cadastrou: 'cadastrou', ativou: 'ativou', pagou: 'pagou' } as const;
 

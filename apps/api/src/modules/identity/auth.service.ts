@@ -9,6 +9,7 @@ import type { AccessTokenClaims, LoginResponse, MembershipSummary, Role, Signup 
 import { APP_CONFIG, type AppConfig } from '../../config/config';
 import { hashPassword } from '../../common/password';
 import { DB } from '../db/db.module';
+import { SignupNoticeService } from './signup-notice.service';
 import { OutboxService } from '../events/outbox.service';
 import { AcquisitionService } from '../acquisition/acquisition.service';
 import { PlatformService } from '../platform/platform.service';
@@ -41,6 +42,7 @@ export class AuthService {
     private readonly platform: PlatformService,
     private readonly email: EmailService,
     private readonly acquisition: AcquisitionService,
+    private readonly signupNotice: SignupNoticeService,
   ) {}
 
   /** Mantido por compatibilidade; a implementação vive em `common/password` (sem ciclo). */
@@ -62,6 +64,23 @@ export class AuthService {
     // RF-07: a origem só existe nos cookies desta requisição — depois do cadastro
     // não há como recuperá-la. Falha aqui nunca derruba a conta recém-criada.
     await this.acquisition.registrarCadastro(tenant.id, this.acquisition.origemDoCabecalho(cookieHeader));
+
+    /*
+     * BR-21 — aviso à plataforma, disparado SEM esperar.
+     *
+     * Diferente da atribuição logo acima, que é aguardada porque o relatório
+     * depende dela estar gravada: aqui ninguém lê o resultado, e esperar o
+     * provedor de e-mail colocaria a latência dele no caminho de quem está
+     * criando a conta. O serviço já engole os próprios erros; o `catch` é a
+     * última rede, para uma rejeição inesperada não virar `unhandledRejection`.
+     *
+     * (No Stylo isto usa `waitUntil` da Vercel, porque lá a função morre junto
+     * com a resposta. Aqui a API é um processo Nest permanente na Fly — a
+     * promessa continua viva sozinha, e nenhuma dependência nova é necessária.)
+     */
+    void this.signupNotice.notify({ tenantId: tenant.id, restaurantName: input.restaurantName, adminName: input.adminName, email: input.email })
+      .catch((err: unknown) => this.log.warn(`aviso de cadastro novo falhou: ${(err as Error).message}`));
+
     return this.login(input.email, input.password);
   }
 

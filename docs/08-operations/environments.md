@@ -23,6 +23,7 @@ runas /trustlevel:0x20000 "cmd /c <caminho>\pg_ctl.exe -D <repo>\infra\.pgdata -
 | API | Fly.io, app `messa-api`, região `gru`, volume `messa_data` | `https://api.messa-garcom.com.br` (`messa-api.fly.dev`) |
 | Banco | Neon, projeto `messa`, `sa-east-1`, PG 18, db `neondb` | free tier — 100 CU-hrs/projeto/mês. **O compute precisa dormir** (BR-25/PDR-023): nada pode consultar o banco com o sistema ocioso, senão a franquia acaba no meio do mês e o produto desliga sozinho — foi o incidente de 18/09/2026 |
 | E-mail | Resend, domínio `messa-garcom.com.br` | remetente `Messa <no-reply@messa-garcom.com.br>` |
+| Aviso de cadastro | secret `SIGNUP_NOTIFY_EMAIL` (BR-21) | vários separados por vírgula; ausente ⇒ não envia. Endereço pessoal: só no secret, nunca no repositório |
 | DNS | registro.br (`a/b.auto.dns.br`) | A apex → Vercel; A/AAAA `api` → Fly; DKIM/SPF/MX `send` → Resend |
 | Uptime | UptimeRobot (5 min) | **`/health`** da API (nunca `/ready`: ele consulta o banco e impede a suspensão) e `/` do web |
 | Código | GitHub `absolutz564/messa-garcom`, branch `main` | push em `main` ⇒ Vercel; tag `v*` ⇒ Fly (`deploy-api.yml`, requer secret `FLY_API_TOKEN`) |

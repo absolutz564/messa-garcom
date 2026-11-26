@@ -41,6 +41,13 @@ fly secrets set --app messa-api \
   PIN_ENCRYPTION_KEY="$(openssl rand -base64 32)" \
   RESEND_API_KEY='re_...'
 
+# Opcionais. Ausentes, o recurso simplesmente não existe — nada quebra.
+#   MERCADO_PAGO_ACCESS_TOKEN  cobrança Pix (BR-20)
+#   AFILIADOS_SENHA_HASH       área de afiliados (BR-24)
+#   SIGNUP_NOTIFY_EMAIL        aviso de cadastro novo (BR-21); vários separados
+#                              por vírgula. É endereço pessoal de quem opera a
+#                              plataforma: mora só no secret, nunca no repositório.
+
 fly deploy                                     # build remoto; release_command roda as migrations
 fly certs add api.messa-garcom.com.br --app messa-api   # mostra os registros DNS (passo 5)
 fly status --app messa-api                     # 1 máquina "started"; nunca "suspended"

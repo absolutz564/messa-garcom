@@ -8,6 +8,7 @@ import { MembersController } from './members.controller';
 import { MembersService } from './members.service';
 import { EmailService } from './email.service';
 import { TotpService } from './totp.service';
+import { SignupNoticeService } from './signup-notice.service';
 
 @Global()
 @Module({
@@ -24,7 +25,7 @@ import { TotpService } from './totp.service';
     }),
   ],
   controllers: [AuthController, MembersController],
-  providers: [AuthService, MembersService, EmailService, TotpService],
+  providers: [AuthService, MembersService, EmailService, TotpService, SignupNoticeService],
   exports: [AuthService, JwtModule],
 })
 export class IdentityModule {}
